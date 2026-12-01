@@ -128,6 +128,17 @@
      padding-bottom: 4em;
  }
 
+ #content p, #content li {
+     text-align: justify;
+     hyphens: auto;
+ }
+
+ /* Verse lines that wrap on narrow screens must not be stretched. */
+ #content p.verse {
+     text-align: left;
+     hyphens: manual;
+ }
+
  img {
      max-width: 80vw;
      max-height: 80vh;
