@@ -69,7 +69,7 @@ A.12. Simplicidade e Minimalismo devem ser utilizados com pouca moderação.
 
 A.13. Ainda que você possa não saber quanto é pouca moderação exceto que você programe em Go.
 
-A.14. A Arquitetura do Conjunto de Instruções ("/Instruction Set Architecture/") deve ser simples o suficiente para que o Aluno consiga programar em seu Assembly.
+A.14. A Arquitetura do Conjunto de Instruções ("@@html:<i>Instruction Set Architecture</i>@@") deve ser simples o suficiente para que o Aluno consiga programar em seu Assembly.
 
 A.15. Sintaxe importa, porém Semântica é muito mais importante.
 

@@ -6,7 +6,7 @@ Fuck off with your ~curl something something something | sh~ to install your too
 
 And this is not about security. I trust HTTPS. I trust you. But I want to know *WHAT THE FUCK ARE YOU DOING WITH MY SYSTEM WITHOUT HAVING TO READ A FUCKING BASH SCRIPT IN A RANDOM URL*. I just want to know how the installation of your tool work. What should be done to get your tool installed. Where are the paths? Which binaries?
 
-Long story short, I was going to install "GHCup" which is a manager for Haskell or something, and the website told me to do a ~curl | sh~ to do shit in my system and have a ~ghcup~ command working. Fortunatelly, they had a link which read "I don't like ~curl | sh~" right below the command line. I clicked it and it read something like this:
+Long story short, I was going to install "GHCup" which is a manager for Haskell or something, and the website told me to do a ~curl | sh~ to do shit in my system and have a ~ghcup~ command working. Fortunatelly, they had a link which read "I don't like @@html:<code>curl | sh</code>@@" right below the command line. I clicked it and it read something like this:
 
 #+BEGIN_QUOTE
 ### Manual installation for Unix

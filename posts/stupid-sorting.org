@@ -72,8 +72,9 @@ void random_sort(int *v, int n)
 This one is fun. It has a little chance of sorting the array in a single iteration. I tested with an array with 10 elements and it usuallys takes between 300 thousand and 700 thousand iterations to finish. As it have a chance of running a single iteration, it have a chance of never sorting at all too.
 
 ** Intelligent Design Sort
-Sorts the array by the following principle:\\
-- There's n! chance of the array being sorted;\\
+Sorts the array by the following principle:
+
+- There's n! chance of the array being sorted;
 - So it must have been sorted by an intelligent designer.
 
 #+begin_src C

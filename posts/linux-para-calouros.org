@@ -54,7 +54,7 @@ Um programa que utilizamos bastante nessas fotos é o Neofetch. Ele não serve b
 
 Tem vários outros programas parecidos. O nome geralmente termina com "fetch".
 
-[[https://wiki.archlinux.org/title/Window_manager][[Lista de /window managers/ da Arch Wiki]​]]
+[[https://wiki.archlinux.org/title/Window_manager][Lista de /window managers/ da Arch Wiki]]
 
 ** Serviços do Sistema
 
