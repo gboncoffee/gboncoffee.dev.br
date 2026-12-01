@@ -5,7 +5,7 @@ cd "$(dirname "$0")"
 
 # Clean build, so public/ mirrors exactly the current sources. Together with
 # rsync --delete, this also removes deleted pages from the server.
-emacs --batch -Q -l build.el
+cargo run --release --manifest-path gabs2/Cargo.toml -- .
 
 # Never sync an empty or broken build: --delete would wipe the server.
 if [[ ! -f public/index.html ]]; then

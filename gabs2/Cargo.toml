@@ -1,0 +1,9 @@
+[package]
+name = "gabs2"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Maintained fork of orgize; the library is still imported as `orgize`.
+orgize = { package = "orgize-ng", version = "0.11.0" }
+
