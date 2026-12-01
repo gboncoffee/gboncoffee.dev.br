@@ -1,15 +1,43 @@
-<header>
+<header id="sidebar">
     <h1>
         <a id="bigtitle" href="/">Gabriel</a>
     </h1>
     <nav>
-        <ul id="navlist">
-            <li id="navlistitem"><a href="/projects/">Projects</a></li>
-            <li id="navlistitem"><a href="/posts/">Posts</a></li>
-            <li id="navlistitem"><a href="/literature/">Literature</a></li>
-            <li id="navlistitem"><button id="themetoggle" type="button" hidden>Dark</button></li>
+        <ul class="navlist">
+            <li><a href="/posts/">Thoughts on computing, philosophy, games, etc</a></li>
+            <li><a href="/literature/">My literary work</a></li>
+            <li>
+                <details id="projects">
+                    <summary>Projects/</summary>
+                    <ul class="navlist">
+{{projects}}
+                    </ul>
+                </details>
+            </li>
+            <li><a href="https://git.gboncoffee.dev.br/">My git server ;)</a></li>
         </ul>
     </nav>
+    <button id="themetoggle" type="button" hidden>Toggle dark mode</button>
+    <script>
+     /* Marks the current page and opens the directory holding it. Inline, so it
+        runs before the first paint. */
+     (function () {
+         var path = location.pathname.replace(/index\.html$/, "");
+         var links = document.querySelectorAll("#sidebar nav a");
+         for (var i = 0; i < links.length; i++) {
+             var href = links[i].getAttribute("href");
+             if (href.charAt(0) !== "/")
+                 continue;
+             var section = href.charAt(href.length - 1) === "/";
+             if (path === href || (section && path.indexOf(href) === 0)) {
+                 links[i].classList.add("current");
+                 var dir = links[i].closest("details");
+                 if (dir)
+                     dir.open = true;
+             }
+         }
+     })();
+    </script>
 </header>
 <div id="date">
     {{date}}

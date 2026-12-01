@@ -24,7 +24,8 @@
          if (!button)
              return;
          function label() {
-             button.textContent = current() === "dark" ? "Light" : "Dark";
+             button.textContent = current() === "dark"
+                 ? "Toggle light mode" : "Toggle dark mode";
          }
          label();
          button.hidden = false;
@@ -99,12 +100,6 @@
      color: var(--code);
  }
 
- #navlist {
-     list-style-type: none;
-     margin: 0;
-     padding: 0;
- }
-
  #themetoggle {
      background: none;
      border: none;
@@ -112,11 +107,6 @@
      font: inherit;
      color: var(--link);
      cursor: pointer;
- }
-
- #navlistitem {
-     display: inline;
-     padding-right: 2.5rem;
  }
 
  footer {
@@ -152,12 +142,70 @@
      color: var(--quote);
  }
 
- header {
-     text-align: center;
+ body {
+     margin: 0;
  }
 
- #bigtitle {
+ /* Sidebar navigation, à la cat-v.org. */
+ #sidebar {
+     padding: 1em;
+     border-bottom: 1px solid var(--quote);
+ }
+
+ #sidebar h1 {
+     text-align: left;
+     margin-top: 0;
+ }
+
+ #bigtitle, #bigtitle:visited {
      color: var(--fg);
+ }
+
+ .navlist {
+     list-style-type: none;
+     margin: 0;
+     padding: 0;
+ }
+
+ .navlist li {
+     margin-bottom: 0.6em;
+ }
+
+ .navlist .navlist {
+     margin-top: 0.6em;
+     padding-left: 1em;
+ }
+
+ #sidebar summary {
+     color: var(--link);
+     cursor: pointer;
+     list-style: none;
+ }
+
+ #sidebar summary::-webkit-details-marker {
+     display: none;
+ }
+
+ #sidebar summary::before {
+     content: "› ";
+ }
+
+ #sidebar details[open] > summary::before {
+     content: "⌄ ";
+ }
+
+ #sidebar a.current {
+     color: var(--fg);
+     font-weight: bold;
+ }
+
+ #themetoggle {
+     margin-top: 3em;
+ }
+
+ #date, #content, #postamble {
+     padding-left: 1em;
+     padding-right: 1em;
  }
 
  #date {
@@ -165,22 +213,43 @@
  }
 
  @media (min-width:801px) {
-     #content {
-         margin-left: 25vw;
-         margin-right: 25vw;
+     body {
+         display: grid;
+         grid-template-columns: 15em minmax(0, 1fr);
+         grid-template-rows: auto 1fr auto;
+         min-height: 100vh;
+     }
+
+     /* Its children (sidebar and date) are laid out by the grid. */
+     #preamble {
+         display: contents;
+     }
+
+     #sidebar {
+         grid-column: 1;
+         grid-row: 1 / -1;
+         border-bottom: none;
+         border-right: 1px solid var(--quote);
+     }
+
+     #date, #content, #postamble {
+         grid-column: 2;
+         width: 100%;
+         max-width: 48em;
+         margin-left: auto;
+         margin-right: auto;
+         box-sizing: border-box;
      }
 
      #date {
-         margin-left: 25vw;
-         margin-right: 25vw;
-	 text-align: center;
+         text-align: center;
      }
 
      img {
          display: block;
          margin-left: auto;
          margin-right: auto;
-         max-width: 50vw;
+         max-width: 100%;
      }
  }
 </style>

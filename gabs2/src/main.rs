@@ -38,9 +38,10 @@ const SECTIONS: &[Section] = &[
         dir: "posts",
         sitemap_title: Some("Thoughts on computing, philosophy, games, etc"),
     },
+    // No index: the sidebar lists the projects (see `projects_nav`).
     Section {
         dir: "projects",
-        sitemap_title: Some("The computing projects I did that I actually like"),
+        sitemap_title: None,
     },
 ];
 
@@ -67,15 +68,17 @@ struct Templates {
 }
 
 impl Templates {
+    /// The header has a `{{projects}}` for the list of projects in the sidebar,
+    /// filled here, and a `{{date}}` for the page's date, filled per page.
     fn load(root: &Path) -> Result<Templates> {
+        let header = fs::read_to_string(root.join("header.html"))?;
         Ok(Templates {
             head: fs::read_to_string(root.join("head.html"))?,
-            header: fs::read_to_string(root.join("header.html"))?,
+            header: header.replace("{{projects}}", &projects_nav(&root.join("projects"))?),
             footer: fs::read_to_string(root.join("footer.html"))?,
         })
     }
 
-    /// The header has a `{{date}}` for the page's date.
     fn header(&self, date: &str) -> String {
         self.header.replace("{{date}}", date)
     }
@@ -532,16 +535,64 @@ fn toc(headlines: &[(usize, String, String)], depth: usize) -> String {
     out
 }
 
-fn export_file(src: &Path, dest: &Path, templates: &Templates) -> Result<Page> {
-    let text = fs::read_to_string(src)?;
-    let org = Org::parse(&text);
-
+/// The document's keywords (`#+TITLE`, `#+DATE`...), by uppercase key. The
+/// first one wins.
+fn keywords(org: &Org) -> HashMap<String, String> {
     let mut keywords: HashMap<String, String> = HashMap::new();
     for kw in org.document().keywords() {
         keywords
             .entry(kw.key().to_ascii_uppercase())
             .or_insert_with(|| kw.value().trim().to_string());
     }
+    keywords
+}
+
+fn org_files(dir: &Path) -> Result<Vec<PathBuf>> {
+    let mut files: Vec<PathBuf> = fs::read_dir(dir)?
+        .filter_map(|e| e.ok().map(|e| e.path()))
+        .filter(|p| p.is_file() && p.extension().is_some_and(|e| e == "org"))
+        .collect();
+    files.sort();
+    Ok(files)
+}
+
+/// The sidebar's list of projects, newest first. Each is named by the start of
+/// its title, e.g. "Barigui" for "Barigui - Mouse oriented window manager".
+fn projects_nav(dir: &Path) -> Result<String> {
+    let mut projects = Vec::new();
+    for src in org_files(dir)? {
+        let text = fs::read_to_string(&src)?;
+        let keywords = keywords(&Org::parse(&text));
+        let stem = src.file_stem().unwrap().to_string_lossy().into_owned();
+        let title = render_plain(keywords.get("TITLE").unwrap_or(&stem));
+        let name = title
+            .split(" - ")
+            .next()
+            .and_then(|t| t.split(" (").next())
+            .unwrap_or(&title)
+            .trim()
+            .to_string();
+        let date = keywords.get("DATE").and_then(|d| Date::parse(d));
+        projects.push((date, stem, name));
+    }
+    projects.sort_by(|a, b| b.0.cmp(&a.0).then_with(|| a.1.cmp(&b.1)));
+
+    let mut out = String::new();
+    for (_, stem, name) in projects {
+        let _ = writeln!(
+            out,
+            "<li><a href=\"/projects/{}.html\">{}</a></li>",
+            HtmlEscape(&stem),
+            HtmlEscape(&name)
+        );
+    }
+    Ok(out)
+}
+
+fn export_file(src: &Path, dest: &Path, templates: &Templates) -> Result<Page> {
+    let text = fs::read_to_string(src)?;
+    let org = Org::parse(&text);
+    let keywords = keywords(&org);
 
     let stem = src.file_stem().unwrap().to_string_lossy().into_owned();
     let title = keywords.get("TITLE").cloned().unwrap_or_else(|| stem.clone());
@@ -628,14 +679,8 @@ fn build(root: &Path) -> Result<()> {
         let dest_dir = public.join(section.dir);
         fs::create_dir_all(&dest_dir)?;
 
-        let mut sources: Vec<PathBuf> = fs::read_dir(&src_dir)?
-            .filter_map(|e| e.ok().map(|e| e.path()))
-            .filter(|p| p.is_file() && p.extension().is_some_and(|e| e == "org"))
-            .collect();
-        sources.sort();
-
         let mut pages = Vec::new();
-        for src in sources {
+        for src in org_files(&src_dir)? {
             let dest = dest_dir.join(src.with_extension("html").file_name().unwrap());
             let page = export_file(&src, &dest, &templates)
                 .map_err(|e| format!("{}: {e}", src.display()))?;
